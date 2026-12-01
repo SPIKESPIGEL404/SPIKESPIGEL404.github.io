@@ -18,7 +18,7 @@ export const chapters: Chapter[] = [
     preview: { img: '/fig/F05-Design-R.webp', caption: '$33,000 in grants · cornell & flashbots accelerator. rules live in files the person owns; the router adapts inside them.' } },
   { slug: 'spareinference', key: 'spare', group: 'work', title: 'trust', project: 'spareinference.ai', note: 'now',
     line: 'a market for spare capacity, safe to take back',
-    preview: { img: '/fig/F07-Eng-E.webp', caption: 'one reclaim, four request states, four rules. sellers can take capacity back; buyers keep what they were promised.' } },
+    preview: { img: '/fig/spare-budget.webp', caption: "the bitrouter team's cloud product. sellers' own traffic comes first; buyers get a cap, a budget and a receipt for every request." } },
   { slug: 'aimo', key: 'aimo', group: 'work', title: 'companionship', project: 'aimo',
     line: 'an ai companion that lives with you',
     preview: { img: '/fig/aimo-face.webp', caption: 'a companion designed to live with a person. the hardware stayed a render; amico, its open-source runtime, shipped.' } },

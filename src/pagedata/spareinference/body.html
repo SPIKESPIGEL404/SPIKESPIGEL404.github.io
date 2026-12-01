@@ -1,21 +1,39 @@
-<div class="ph" data-a="spare"><h1>trust</h1><p class="line">spareinference.ai · a market for spare capacity, safe to take back.</p><p class="tags">now · 2026 · production</p></div>
+<div class="ph" data-a="spare"><h1>trust</h1><p class="line">spareinference · a market for spare inference that strangers can rely on.</p><p class="tags">now · 2026 · <a href="https://spareinference.ai">spareinference.ai</a> · the bitrouter team's cloud product · product design: system, business model, product, frontend, api, cli</p></div>
 
+<figure data-a="spare"><div class="f shot light"><img src="/fig/spare-seller.webp" alt="A seller's day: the seller's own traffic rises and falls; the capacity left above it is sold to Spare Inference, above a floor price the seller sets."></div>
+<figcaption><b>fig 1</b>a seller's day. their own traffic comes first; only what is left is sold, above a floor they set.</figcaption></figure>
+<p>model servers sit idle for much of the day. spareinference buys that idle time from providers and sells it to developers and their agents at a live price: a market between people who have never met.</p>
+<p class="g">spare capacity is only worth something if both sides can rely on it. a seller has to know their own traffic comes first. a buyer has to know what happens to a request when the seller takes the capacity back, and what it will cost. i designed the whole product: the system, the business model, the product, the frontend, the api and the cli. it comes after bitrouter, our open-source router, which can send an agent's easier turns here.</p>
+
+<h2 data-a="spare">the seller's side · your traffic first</h2>
 <figure data-a="spare"><div class="sim" aria-label="Interactive: seller A reclaims capacity">
  <div class="sim-h"><div class="t">four requests on seller a, one per state.</div><label><input type="checkbox" id="hasB" checked> seller b available</label><button class="run" id="run">▶ seller a reclaims</button><button class="rst" id="rst">reset</button></div>
  <div id="floors"></div><div class="simlog" id="simlog" aria-live="polite"></div></div>
-<figcaption><b>try it</b>the same four rules run the drawings, the spec and this demo.</figcaption></figure>
-<p>sellers lend idle model capacity to the market and may take it back at any time, even mid-run. a buyer needs to know what happens to their work when that happens.</p>
-<p class="g">we answered that one event through three lenses, and built the answer into bitrouter's market.</p>
-<h2 data-a="spare">how it works</h2>
+<figcaption><b>try it</b>a seller takes capacity back. each request is handled by its state, never by guess.</figcaption></figure>
 <ul class="items"><li><div><b>reclaim scope</b><span>only capacity nobody was promised leaves freely</span></div></li><li><div><b>accepted work</b><span>finished at another seller, or cancelled and refunded before the deadline</span></div></li><li><div><b>interruptible mode</b><span>a separate, cheaper tier for work that can be stopped</span></div></li></ul>
 
+<h2 data-a="spare">the buyer's side · predictable, not only cheap</h2>
+<figure data-a="spare"><div class="pair"><div class="f shot"><img src="/fig/spare-failover.webp" alt="One request: provider C fails with a 502, provider A serves it in FP8 in 0.31 seconds; failed attempts billed: $0; provider A's quality check passed 12 minutes ago." loading="lazy"></div><div class="f shot"><img src="/fig/spare-budget.webp" alt="Monthly budget: $312.40 of $500.00, spending stops at $500. Last request: price cap $0.46, paid $0.33, market $0.96, saved 66%." loading="lazy"></div></div>
+<figcaption><b>fig 2–3</b>one request, and one month: what was served, what failed, what it cost, against what the market charged.</figcaption></figure>
+<ul class="items"><li><div><b>a receipt for every request</b><span>what you paid, next to what the market would have charged</span></div></li><li><div><b>a cap and a budget</b><span>no request runs above your price cap; spending stops at your budget</span></div></li><li><div><b>say what was served</b><span>providers can serve different precisions, so every response names its own</span></div></li><li><div><b>failures are ours</b><span>a failed provider is retried on the next one before you see an error; failed attempts cost $0</span></div></li></ul>
+
+<h2 data-a="spare">an honest price</h2>
+<figure data-a="spare"><div class="f shot"><img src="/fig/spare-bid.webp" alt="Priority in a busy window: your bid $0.295 puts you first in line; you paid $0.223, just above the next bid of $0.222, instead of $0.407 under a 2x priority tier." loading="lazy"></div>
+<figcaption><b>fig 4</b>in a busy window you can bid to go first, and pay just above the next bid, never your maximum.</figcaption></figure>
+<ul class="items"><li><div><b>0% markup</b><span>the bill is tokens × live price, with no fees on top</span></div></li><li><div><b>pay the next bid, not your max</b><span>no fixed priority multiplier</span></div></li><li><div><b>checked before it can sell</b><span>every provider passes quality checks first, and keeps being checked</span></div></li></ul>
+
 <p class="res">elastic for sellers, predictable for buyers: the platform carries the gap.</p>
+
+<h2 data-a="spare">how we worked it out</h2>
 <figure data-a="spare"><div class="tri">
  <div class="f zoom" data-sheet="/img/F06-Product-E.webp"><img src="/fig/F06-Product-E.webp" alt="Site model" loading="lazy"></div>
  <div class="f zoom" data-sheet="/img/F07-Eng-E.webp"><img src="/fig/F07-Eng-E.webp" alt="Cut building" loading="lazy"></div>
  <div class="f zoom" data-sheet="/img/F08-Design-E.webp"><img src="/fig/F08-Design-E.webp" alt="Bounded field" loading="lazy"></div></div>
-<figcaption><b>fig 5–7</b>the three drawings, built as models, with the reclaim inside each.</figcaption></figure>
-<h2 data-a="spare">design decisions</h2>
+<figcaption><b>fig 5–7</b>the reclaim drawn three ways before it was built: who carries the risk, what the system does, how much control a person hands over.</figcaption></figure>
 <ul class="items"><li><div><b>product · the platform carries the gap</b><span>recovery cost never lands on the buyer's budget</span></div></li><li><div><b>engineering · act by state, never by guess</b><span>four states, four rules, each covered by tests</span></div></li><li><div><b>design · the wall in the person's words</b><span>every step of the agent cites the rule that allowed it</span></div></li></ul>
 
+<h2 data-a="spare">not yet tested</h2>
+<p class="g">we have not put it in front of operators yet. the next step: ask six to eight of them to predict what happens after a seller takes capacity back, and redesign wherever they guess wrong.</p>
+
+<a class="cta" href="https://spareinference.ai">spareinference.ai</a>
 <p class="close">trust: what strangers in a market need before an agent can rely on them.</p>
