@@ -24,7 +24,7 @@ export const chapters: Chapter[] = [
     preview: { img: '/fig/F05-Design-R.webp', caption: '$33,000 in grants · cornell & flashbots accelerator. rules live in files the person owns; the router adapts inside them.' } },
   { slug: 'aimo', key: 'aimo', title: 'companionship', project: 'aimo',
     line: 'an ai companion that lives with you',
-    preview: { caption: '$200k angel round at a $5m valuation, led by iosg ventures. a companion that is private, and stays.' } },
+    preview: { img: '/fig/aimo-face.webp', caption: 'a companion designed to live with a person. the hardware stayed a render; amico, its open-source runtime, shipped.' } },
   { slug: 'aei', key: 'aei', title: 'thoughts', project: 'agent–environment interaction',
     line: 'who does the agent work for?',
     preview: { img: '/fig/F02-Loop.webp', caption: 'the loop drawn as one strip: follow it once and you cross to the other face.' } },

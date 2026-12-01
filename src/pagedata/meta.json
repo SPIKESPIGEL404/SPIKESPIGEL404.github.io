@@ -19,9 +19,9 @@
  },
  "aimo": {
   "title": "companionship · aimo",
-  "desc": "AiMo: inference for any wallet, and Amico, a runtime for agents.",
+  "desc": "AiMo: a companion designed to live with a person, and Amico, the open-source runtime built for it.",
   "k": "aimo",
-  "proto": true
+  "proto": false
  },
  "x402-flash": {
   "title": "agency · x402-flash",

@@ -1,1 +1,7 @@
-.sect{display:block;width:100%;height:auto}.sect text{font-family:var(--mono)}
+.sect,.loop{display:block;width:100%;height:auto}.sect text,.loop text{font-family:var(--mono)}
+.duo{display:grid;grid-template-columns:1fr 2.3fr;gap:12px;align-items:start}
+.duo .f.dark{border:0}
+.duo .f.dark img{width:100%;height:auto;display:block}
+.render{display:flex;justify-content:center;background:#fff}
+.render img{width:min(520px,80%);height:auto;display:block}
+@media (max-width:700px){.duo{grid-template-columns:1fr}}
