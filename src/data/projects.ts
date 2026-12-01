@@ -16,7 +16,7 @@ export const chapters: Chapter[] = [
   { slug: 'bitrouter', key: 'bitrouter', group: 'work', title: 'judgment', project: 'bitrouter',
     line: "choosing a model on the person's terms",
     preview: { img: '/fig/F05-Design-R.webp', caption: '$33,000 in grants · cornell & flashbots accelerator. rules live in files the person owns; the router adapts inside them.' } },
-  { slug: 'spareinference', key: 'spare', group: 'work', title: 'trust', project: 'spareinference', note: 'now',
+  { slug: 'spareinference', key: 'spare', group: 'work', title: 'trust', project: 'spareinference.ai', note: 'now',
     line: 'a market for spare capacity, safe to take back',
     preview: { img: '/fig/spare-budget.webp', caption: "the bitrouter team's cloud product. sellers' own traffic comes first; buyers get a cap, a budget and a receipt for every request." } },
   { slug: 'aimo', key: 'aimo', group: 'work', title: 'companionship', project: 'aimo',

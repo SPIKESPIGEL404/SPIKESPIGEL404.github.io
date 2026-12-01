@@ -1,5 +1,6 @@
 # spareinference
 a market for spare inference that strangers can rely on. trust · 2026 · the bitrouter team's cloud product (after the open-source bitrouter router)
+https://spareinference.ai
 role: product design end to end: system, business model, product, frontend, api, cli
 
 providers sell idle model capacity; developers and agents buy it at a live price.

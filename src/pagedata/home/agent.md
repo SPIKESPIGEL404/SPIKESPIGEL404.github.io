@@ -18,7 +18,7 @@ In human–computer interaction a person ran the loop (observe, act, get a new s
 
 ### work
 - **judgment** — bitrouter · choosing a model on the person's terms. $33,000 in grants, cornell & flashbots accelerator. /bitrouter/
-- **trust** — spareinference · a market for spare inference that strangers can rely on; the bitrouter team's cloud product (now). /spareinference/
+- **trust** — spareinference.ai · a market for spare inference that strangers can rely on; the bitrouter team's cloud product (now). /spareinference/
 - **companionship** — aimo · an ai companion that lives with you. concept wearable; amico, its open-source runtime, shipped with a paper. /aimo/
 
 ### studies
