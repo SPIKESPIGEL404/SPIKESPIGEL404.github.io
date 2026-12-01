@@ -1,4 +1,4 @@
-<div class="ph" data-a="bitrouter"><h1>judgment</h1><p class="line">bitrouter · an open-source router that learns the agent's loop.</p><p class="tags">2025– · co-founder · rust · apache-2.0 · <a href="https://github.com/bitrouter/bitrouter">github</a></p><p class="aw">$33,000 in grants · cornell &amp; flashbots accelerator</p></div>
+<div class="ph" data-a="bitrouter"><h1>judgment</h1><p class="line">bitrouter · an open-source router that learns which model each agent call needs.</p><p class="tags">2025– · co-founder · rust · apache-2.0 · <a href="https://github.com/bitrouter/bitrouter">github</a></p><p class="aw">$33,000 in grants · cornell &amp; flashbots accelerator</p></div>
 
 <figure data-a="bitrouter"><div class="panel">
  <div><div class="h"><b>drawing</b><span>for the person</span></div>
@@ -19,13 +19,13 @@
  <div><div class="h"><b>policy.yaml</b><span>for the operator · click a value</span></div>
 <pre class="y" id="yaml"><span class="l"><span class="k">policies</span>:</span><span class="l">  <span class="k">auto</span>:</span><span class="l">    <span class="k">tiers</span>:</span><span class="l" data-t="balanced">      <span class="k">balanced</span>: <span class="s">kimi-k3</span></span><span class="l" data-t="economy">      <span class="k">economy</span>: <span class="s">deepseek-v4-pro</span></span><span class="l" data-t="strong">      <span class="k">strong</span>: <span class="s">gpt-5.6-sol</span></span><span class="l" data-r="default">    <span class="k">default_tier</span>: strong</span><span class="l" data-r="tool">    <span class="k">tool_use_tier</span>: <button id="tt" aria-label="Change the tier used for tool calls">strong</button></span></pre></div>
  <div class="log" id="log" aria-hidden="true"></div></div>
-<figcaption><b>try it</b>change tool_use_tier and watch tool calls move rooms. three views of one rule: drawing, file, log.</figcaption></figure>
-<p>an agent makes hundreds of model calls per task. most don't need the strongest model, but the agent can't tell which, and a router that picks once can't keep up with a loop that keeps changing.</p>
-<p class="g">bitrouter is one rust binary between the agent and every model provider. it routes each call inside rules the operator writes, observes what happened, and adapts, without ever leaving those rules.</p>
+<figcaption><b>try it</b>change tool_use_tier and watch tool calls move rooms. the drawing, the file and the log all show the same rule.</figcaption></figure>
+<p>an agent makes hundreds of model calls per task. most of them don't need the strongest model, but the agent can't tell which ones do. a router that picks once can't keep up, because the loop keeps changing.</p>
+<p class="g">bitrouter is one rust binary that sits between the agent and every model provider. the operator writes the rules. bitrouter routes each call within them, records what happened, and adjusts without leaving them.</p>
 <h2 data-a="bitrouter">how it works</h2>
-<ul class="items"><li><div><b>route</b><span>picks a tier for every call: strong, balanced or economy</span></div></li><li><div><b>observe</b><span>records cost, latency and the verifier's verdict for each call</span></div></li><li><div><b>learn</b><span>a contextual bandit updates the policy; a person publishes each revision</span></div></li></ul>
+<ul class="items"><li><div><b>route</b><span>picks a tier for every call: strong, balanced or economy</span></div></li><li><div><b>observe</b><span>records cost, latency and the verifier's verdict for each call</span></div></li><li><div><b>learn</b><span>a contextual bandit updates the policy, and a person publishes each revision</span></div></li></ul>
 
-<p class="res">on terminal-bench 2.1, 40.9% cheaper per trial at 81.25% reward, against 81.56% for the strongest model alone. <span class="g">3b tokens a month routed within three months.</span></p>
+<p class="res">on terminal-bench 2.1, bitrouter cost 40.9% less per trial and reached 81.25% reward. the strongest model alone reached 81.56%. <span class="g">within three months it was routing 3b tokens a month.</span></p>
 <figure data-a="bitrouter"><div class="chart" role="table" aria-label="Terminal-Bench 2.1">
  <div class="row h"><span>config</span><span>cost per trial</span><span class="r">cost</span><span class="r x">reward</span></div>
  <div class="row"><span>gpt-5.6-sol only</span><span class="tr"><i style="width:100%"></i></span><span class="r">$0.830</span><span class="r x">81.56%</span></div>
@@ -33,7 +33,6 @@
  <div class="row"><span>random mix</span><span class="tr"><i style="width:66.6%"></i></span><span class="r">$0.553</span><span class="r x">76.50%</span></div></div>
 <figcaption><b>fig</b>80-task common-valid set, frozen prices. the random mix uses the same models, so the saving comes from routing.</figcaption></figure>
 <h2 data-a="bitrouter">design decisions</h2>
-<ul class="items"><li><div><b>rules in files you own</b><span>policy is yaml: versioned, diffable, published on purpose</span></div></li><li><div><b>adaptive, not a black box</b><span>a policy a person can read, chosen over a stronger opaque scorer</span></div></li><li><div><b>drop-in</b><span>an agent switches over by changing one base url</span></div></li></ul>
+<ul class="items"><li><div><b>rules in files you own</b><span>the policy is a yaml file. you can version it, diff it, and publish it on purpose</span></div></li><li><div><b>a policy you can read</b><span>we chose it over an opaque scorer that was stronger</span></div></li><li><div><b>drop-in</b><span>an agent switches over by changing one base url</span></div></li></ul>
 
 <a class="cta" href="https://github.com/bitrouter/bitrouter">bitrouter on github</a>
-<p class="close">judgment: deciding inside the person's rules, never outside them.</p>

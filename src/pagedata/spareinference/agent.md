@@ -15,16 +15,18 @@ sellers can take capacity back at any time, even mid-run.
 | settled | untouched |
 no compliant seller before the deadline → cancel and refund. interruptible mode: a separate, cheaper tier.
 
-## the buyer's side: predictable, not only cheap
+## the buyer's side: cheap and predictable
 - a receipt for every request: paid vs market
 - a price cap and a budget; spending stops at the budget
 - every response names the precision it was served at
-- failed providers are retried; failed attempts cost $0
+- failures are on us: a failed provider is retried on the next one; failed attempts cost $0
 
-## an honest price
+## the price
 - 0% markup: tokens × live price
-- priority bids pay just above the next bid, never the maximum
+- priority by bid: you pay just above the next bid instead of your maximum; no fixed priority multiplier
 - providers pass quality checks before selling, and keep being checked
 
+sellers can take capacity back when they need it, and buyers still know what they will pay. the cost of recovering in between falls on the platform.
+
 ## not yet tested
-next: 6–8 operators predict what happens after a reclaim; redesign where they guess wrong.
+we have not put it in front of operators yet. next: 6–8 operators predict what happens after a reclaim; redesign where they guess wrong.

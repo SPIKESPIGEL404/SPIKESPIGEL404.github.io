@@ -10,15 +10,14 @@ https://github.com/SPIKESPIGEL404/fightlens
 - estimate: a decisions model updates win probability; each update links to its exchange
 
 ## designing the screen
-- show the change, not only the number (previous estimate tick, striped change)
+- show the change with the number (previous estimate tick, striped change)
 - one tap back to the evidence (replay every exchange)
 - say what it is not ("uncalibrated prototype estimate", "not verified hits; not damage")
-- two readers, two views: audience view and data console
+- a second view for checking the model: audience view for the fight, data console for the people checking the model
 
-## same frames, two estimates
-first 30 s of a ufc round: frames-only stayed at 85–99% for one fighter; with cosmos verdicts the estimate crossed to the other at 0:14, who went on to win. one round, one run, uncalibrated.
+## two estimates on the same frames
+first 30 s of a ufc round: frames-only stayed at 85–99% for one fighter; with cosmos verdicts the estimate crossed to the other at 0:14, who went on to win. one round, one run, uncalibrated. cosmos also missed a head kick at 0:24.
 
 ## design decisions
-- unknown is an answer
-- evidence before estimate
-- a heatmap is not a diagnosis
+- unknown is an answer: unclear contact stays unknown instead of being forced into hit or miss
+- the heatmap only counts: it shows detected strikes and says nothing about injury or force

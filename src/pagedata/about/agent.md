@@ -2,9 +2,9 @@
 
 hello, i'm kelsen liu. i studied media, culture and communication at nyu, with computer science and mathematics alongside it.
 i co-founded bitrouter, an open-source router that lets agents choose a model inside rules a person writes. within three months it was routing three billion tokens a month.
-before that i co-founded aimo, a companion meant to live with a person. the hardware stayed a render; the runtime we built for it, amico, became a paper.
-earlier: diligence on decentralized ai at initiate capital, and on-chain data at nftgo.
-one question connects all of it: who does the agent work for?
+before that i co-founded aimo, a companion meant to live with a person. the hardware stayed a render, but the runtime we built for it, amico, became a paper.
+earlier i did diligence on decentralized ai at initiate capital, and worked on on-chain data at nftgo.
+one question runs through all of it: who does the agent work for? when software acts for us, the rules it follows are the interface. i draw those rules so a person can read them, and i build them so an agent has to follow them.
 
 ## experience
 - 2025– bitrouter · co-founder & ceo

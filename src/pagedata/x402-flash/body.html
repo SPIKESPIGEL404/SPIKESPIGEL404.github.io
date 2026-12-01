@@ -7,13 +7,12 @@
  <div class="axis"><span></span><div><span>0s</span><span>0.5s</span><span>1s</span><span>1.5s</span><span>2s</span></div><span></span></div></div>
 <figcaption><b>try it</b>drag the settlement time. coinbase's facilitator settles in about 200 ms before network round trips; the flash response never waits for it. other timings are illustrative.</figcaption></figure>
 <p>x402 lets an api ask for payment with http 402, and lets an agent pay and retry. but under the only scheme in use, every call waits for its payment to settle on-chain before the answer comes back. for trading or streaming data, that wait is the bottleneck.</p>
-<p class="g">x402-flash adds a "flash" scheme. the agent locks a deposit in an escrow contract once; the server answers right away and is paid afterwards, from the agent's wallet or, if that falls short, from the deposit. i took it from the idea through the product design.</p>
+<p class="g">x402-flash adds a "flash" scheme. the agent locks a deposit in an escrow contract once. from then on the server answers right away and is paid afterwards, from the agent's wallet or, if that falls short, from the deposit. the idea and the product design were mine.</p>
 <h2 data-a="x402">how it works</h2>
-<ul class="items"><li><div><b>escrow buffer</b><span>the client locks a balance sized to the throughput it wants</span></div></li><li><div><b>payment proxy</b><span>payments route through the contract; if a direct transfer fails, the contract pays the server from escrow</span></div></li><li><div><b>flash middleware</b><span>wraps x402-express, so an endpoint accepts flash beside the standard schemes</span></div></li></ul>
+<ul class="items"><li><div><b>escrow buffer</b><span>the client locks a balance sized to the throughput it wants</span></div></li><li><div><b>payment proxy</b><span>payments route through the contract. if a direct transfer fails, the contract pays the server from escrow</span></div></li><li><div><b>flash middleware</b><span>wraps x402-express, so an endpoint accepts flash beside the standard schemes</span></div></li></ul>
 
-<p class="res">response time stops including settlement time. throughput is bounded by the deposit, not by the chain.</p>
+<p class="res">response time no longer includes settlement time. the limit on throughput is now the size of the deposit instead of the chain.</p>
 <h2 data-a="x402">design decisions</h2>
-<ul class="items"><li><div><b>latency is a rule of the environment</b><span>an agent that waits on every call cannot act in real time</span></div></li><li><div><b>trust moves to the deposit</b><span>risk is bounded by the buffer, not checked call by call</span></div></li><li><div><b>beside, not instead</b><span>flash sits next to standard x402, so servers can accept both</span></div></li></ul>
+<ul class="items"><li><div><b>take settlement out of the response</b><span>an agent that waits on every call cannot act in real time</span></div></li><li><div><b>risk is capped by the deposit</b><span>it is bounded once by the buffer instead of being checked call by call</span></div></li></ul>
 
 <a class="cta" href="https://github.com/SPIKESPIGEL404/x402-flash">x402-flash on github</a> <a class="cta" style="margin-left:24px" href="https://ethglobal.com/showcase/x402-flash-yj9wd">ethglobal showcase</a>
-<p class="close">agency: an agent that can pay can act on its own. which raises the question of who it acts for.</p>
