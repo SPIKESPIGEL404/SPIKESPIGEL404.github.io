@@ -1,5 +1,6 @@
 # x402-flash
 agents pay from a buffer, without waiting to settle. agency · aug 2025 · ethglobal new york
+role: idea & product design
 finalist & winner, coinbase developer platform track · https://ethglobal.com/showcase/x402-flash-yj9wd
 https://github.com/SPIKESPIGEL404/x402-flash
 
