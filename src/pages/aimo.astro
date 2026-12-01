@@ -1,0 +1,10 @@
+---
+import Project from '../layouts/Project.astro';
+import meta from '../pagedata/meta.json';
+import body from '../pagedata/aimo/body.html?raw';
+import css from '../pagedata/aimo/style.css?raw';
+import js from '../pagedata/aimo/script.js?raw';
+import markdown from '../pagedata/aimo/agent.md?raw';
+const m = meta['aimo'];
+---
+<Project slug="aimo" title={m.title} description={m.desc} bodyKey={m.k} body={body} css={css} js={js} markdown={markdown} proto={m.proto} />

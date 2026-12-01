@@ -1,0 +1,21 @@
+<div class="ph" data-a="spare"><h1>trust</h1><p class="line">spareinference.ai · a market for spare capacity, safe to take back.</p><p class="tags">now · 2026 · production</p></div>
+
+<figure data-a="spare"><div class="sim" aria-label="Interactive: seller A reclaims capacity">
+ <div class="sim-h"><div class="t">four requests on seller a, one per state.</div><label><input type="checkbox" id="hasB" checked> seller b available</label><button class="run" id="run">▶ seller a reclaims</button><button class="rst" id="rst">reset</button></div>
+ <div id="floors"></div><div class="simlog" id="simlog" aria-live="polite"></div></div>
+<figcaption><b>try it</b>the same four rules run the drawings, the spec and this demo.</figcaption></figure>
+<p>sellers lend idle model capacity to the market and may take it back at any time, even mid-run. a buyer needs to know what happens to their work when that happens.</p>
+<p class="g">we answered that one event through three lenses, and built the answer into bitrouter's market.</p>
+<h2 data-a="spare">how it works</h2>
+<ul class="items"><li><div><b>reclaim scope</b><span>only capacity nobody was promised leaves freely</span></div></li><li><div><b>accepted work</b><span>finished at another seller, or cancelled and refunded before the deadline</span></div></li><li><div><b>interruptible mode</b><span>a separate, cheaper tier for work that can be stopped</span></div></li></ul>
+
+<p class="res">elastic for sellers, predictable for buyers: the platform carries the gap.</p>
+<figure data-a="spare"><div class="tri">
+ <div class="f zoom" data-sheet="/img/F06-Product-E.webp"><img src="/fig/F06-Product-E.webp" alt="Site model" loading="lazy"></div>
+ <div class="f zoom" data-sheet="/img/F07-Eng-E.webp"><img src="/fig/F07-Eng-E.webp" alt="Cut building" loading="lazy"></div>
+ <div class="f zoom" data-sheet="/img/F08-Design-E.webp"><img src="/fig/F08-Design-E.webp" alt="Bounded field" loading="lazy"></div></div>
+<figcaption><b>fig 5–7</b>the three drawings, built as models, with the reclaim inside each.</figcaption></figure>
+<h2 data-a="spare">design decisions</h2>
+<ul class="items"><li><div><b>product · the platform carries the gap</b><span>recovery cost never lands on the buyer's budget</span></div></li><li><div><b>engineering · act by state, never by guess</b><span>four states, four rules, each covered by tests</span></div></li><li><div><b>design · the wall in the person's words</b><span>every step of the agent cites the rule that allowed it</span></div></li></ul>
+
+<p class="close">trust: what strangers in a market need before an agent can rely on them.</p>

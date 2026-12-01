@@ -1,0 +1,24 @@
+---
+// One chapter page: Kandinsky marker in the gutter, content, prev/next along the six chapters.
+import Base from './Base.astro';
+import { neighbours } from '../data/projects';
+interface Props { slug: string; title: string; description: string; bodyKey: string; body: string; css: string; js: string; markdown: string; proto?: boolean }
+const { slug, title, description, bodyKey, body, css, js, markdown, proto } = Astro.props;
+const { prev, next } = neighbours(slug);
+---
+<Base title={`${title} · kelsen liu`} description={description} markdown={markdown} bodyKey={bodyKey} css={css}>
+  <main>
+    <div id="mk" aria-hidden="true"><svg viewBox="0 0 48 48"></svg></div>
+    <Fragment set:html={body} />
+    <nav class="pn">
+      {prev ? <a href={`/${prev.slug}/`}><small>← {prev.project}</small>{prev.title}</a> : <a href="/"><small>←</small>kelsen liu</a>}
+      {next ? <a class="nx" href={`/${next.slug}/`}><small>{next.project} →</small>{next.title}</a> : <a class="nx" href="/"><small>→</small>kelsen liu</a>}
+    </nav>
+  </main>
+  {proto && <p class="proto">prototype · <span class="tbd">dotted</span> = placeholder</p>}
+  <div id="lb" role="dialog" aria-label="Full sheet"><img alt="" /></div>
+  <Fragment slot="scripts">
+    <script is:inline src="/p.js"></script>
+    {js && <script is:inline set:html={js}></script>}
+  </Fragment>
+</Base>

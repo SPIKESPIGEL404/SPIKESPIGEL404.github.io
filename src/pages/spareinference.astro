@@ -1,0 +1,10 @@
+---
+import Project from '../layouts/Project.astro';
+import meta from '../pagedata/meta.json';
+import body from '../pagedata/spareinference/body.html?raw';
+import css from '../pagedata/spareinference/style.css?raw';
+import js from '../pagedata/spareinference/script.js?raw';
+import markdown from '../pagedata/spareinference/agent.md?raw';
+const m = meta['spareinference'];
+---
+<Project slug="spareinference" title={m.title} description={m.desc} bodyKey={m.k} body={body} css={css} js={js} markdown={markdown} proto={m.proto} />

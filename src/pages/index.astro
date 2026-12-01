@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { chapters } from '../data/projects';
+import css from '../pagedata/home/style.css?raw';
+import before from '../pagedata/home/before.html?raw';
+import after from '../pagedata/home/after.html?raw';
+import afterMain from '../pagedata/home/after_main.html?raw';
+import js from '../pagedata/home/script.js?raw';
+import markdown from '../pagedata/home/agent.md?raw';
+const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.project + (c.note ? ' · ' + c.note : ''), img: c.preview.img, c: c.preview.caption }]));
+---
+<Base title="kelsen liu" description="Kelsen Liu designs environments for AI agents, and builds them." markdown={markdown} css={css} sharedCss={false}>
+  <header slot="header">
+    <span></span>
+    <button class="agentbtn" id="agentBtn" aria-pressed="false" title="Read this site as an AI agent would: raw markdown (A)"><span class="sq"></span><span id="agentLbl">agent</span><kbd>a</kbd></button>
+  </header>
+  <main id="main">
+    <Fragment set:html={before} />
+    <ul class="list" id="list">
+      {chapters.map((c) => (
+        <li><a class="it" href={`/${c.slug}/`} data-k={c.key}><span class="t"><b>{c.title}</b>{c.note && <small>{c.note}</small>}</span><span class="g">{c.project} · {c.line}</span></a></li>
+      ))}
+    </ul>
+    <Fragment set:html={after} />
+  </main>
+  <Fragment set:html={afterMain} />
+  <Fragment slot="scripts">
+    <script is:inline define:vars={{ PV }}>window.PV = PV;</script>
+    <script is:inline set:html={js}></script>
+  </Fragment>
+</Base>

@@ -1,0 +1,37 @@
+---
+// Shared shell: head, header (name + agent toggle), raw-markdown agent view.
+interface Props { title: string; description: string; markdown: string; bodyKey?: string; css?: string; sharedCss?: boolean; homeLink?: boolean }
+const { title, description, markdown, bodyKey, css = '', sharedCss = true, homeLink = true } = Astro.props;
+const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='%231D4E9E'/%3E%3Cpath d='M9 15 L15 15 L12 8Z' fill='%23F2C12E'/%3E%3Crect x='2' y='11' width='4' height='4' fill='%23E5470A'/%3E%3C/svg%3E";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <link rel="alternate" type="text/markdown" href="/index.md" />
+  <link rel="icon" href={icon} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  {sharedCss && <link rel="stylesheet" href="/p.css" />}
+  <style is:global set:html={css}></style>
+</head>
+<body data-k={bodyKey}>
+  <slot name="header">
+    <header>
+      {homeLink ? <a class="home" href="/">kelsen liu</a> : <span></span>}
+      <button class="agentbtn" id="agentBtn" aria-pressed="false" title="Read this page as an AI agent would: raw markdown (A)"><span class="sq"></span><span id="agentLbl">agent</span><kbd>a</kbd></button>
+    </header>
+  </slot>
+  <slot />
+  <pre id="md" aria-label="This page as raw markdown"></pre>
+  <script is:inline type="text/markdown" id="mdsrc" set:html={markdown}></script>
+  <script is:inline src="/k.js"></script>
+  <slot name="scripts" />
+</body>
+</html>

@@ -1,0 +1,10 @@
+---
+import Project from '../layouts/Project.astro';
+import meta from '../pagedata/meta.json';
+import body from '../pagedata/fightlens/body.html?raw';
+import css from '../pagedata/fightlens/style.css?raw';
+import js from '../pagedata/fightlens/script.js?raw';
+import markdown from '../pagedata/fightlens/agent.md?raw';
+const m = meta['fightlens'];
+---
+<Project slug="fightlens" title={m.title} description={m.desc} bodyKey={m.k} body={body} css={css} js={js} markdown={markdown} proto={m.proto} />

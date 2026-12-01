@@ -1,0 +1,10 @@
+---
+import Project from '../layouts/Project.astro';
+import meta from '../pagedata/meta.json';
+import body from '../pagedata/aei/body.html?raw';
+import css from '../pagedata/aei/style.css?raw';
+import js from '../pagedata/aei/script.js?raw';
+import markdown from '../pagedata/aei/agent.md?raw';
+const m = meta['aei'];
+---
+<Project slug="aei" title={m.title} description={m.desc} bodyKey={m.k} body={body} css={css} js={js} markdown={markdown} proto={m.proto} />

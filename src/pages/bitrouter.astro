@@ -1,0 +1,10 @@
+---
+import Project from '../layouts/Project.astro';
+import meta from '../pagedata/meta.json';
+import body from '../pagedata/bitrouter/body.html?raw';
+import css from '../pagedata/bitrouter/style.css?raw';
+import js from '../pagedata/bitrouter/script.js?raw';
+import markdown from '../pagedata/bitrouter/agent.md?raw';
+const m = meta['bitrouter'];
+---
+<Project slug="bitrouter" title={m.title} description={m.desc} bodyKey={m.k} body={body} css={css} js={js} markdown={markdown} proto={m.proto} />

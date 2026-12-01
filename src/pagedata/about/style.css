@@ -1,0 +1,32 @@
+
+:root{--paper:#FFFFFF;--ink:#111;--acc:#E5470A;--blue:#1D4E9E;--g1:#111;--g2:#A9A79F;--g3:#A9A79F;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--ml:max(110px,17vw)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font:15px/1.65 var(--mono);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,40px) 22px var(--ml)}
+header .home{font-weight:500}
+.agentbtn{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g2)}
+.agentbtn:hover,.agentbtn[aria-pressed=true]{color:var(--ink)}
+.agentbtn .sq{width:9px;height:9px;background:var(--acc)}
+.agentbtn kbd{font:inherit;font-size:11px;border:1px solid var(--g3);padding:0 5px;color:var(--g2)}
+main{position:relative;margin-left:var(--ml);width:min(600px,100% - var(--ml) - 24px);padding:clamp(140px,24vh,220px) 0 140px}
+.g{color:var(--g1)}
+h1{font-size:15px;font-weight:500}
+p{margin-top:12px}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:72px 0 14px}
+dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;border-top:1px solid var(--g3);font-size:13.5px}
+dt{color:var(--g2)}
+ul{list-style:none}
+.links a{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;border-top:1px solid var(--g3);font-size:13.5px;transition:opacity .2s}
+.links a span{color:var(--blue)}
+.links a:hover span{text-decoration:underline}
+.links:hover a:not(:hover),.links:hover a:not(:hover) span{color:var(--g2)}
+.back{margin-top:90px;font-size:13px}.back a{color:var(--blue)}
+#mk{position:absolute;left:-88px;top:0;width:64px;height:64px;pointer-events:none}
+#mk svg{width:100%;height:100%;overflow:visible}
+#md{display:none;font:13px/1.7 var(--mono);white-space:pre-wrap;width:min(760px,100% - 40px);margin:0 auto;padding:90px 0}
+body.agent main{display:none}body.agent #md{display:block}body.agent,html:has(body.agent){background:#fff}
+@media (max-width:900px){:root{--ml:64px}#mk{left:-54px;width:40px;height:40px}dl div,.links a{grid-template-columns:96px 1fr}}
