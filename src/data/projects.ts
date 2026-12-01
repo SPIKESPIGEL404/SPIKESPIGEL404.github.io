@@ -1,4 +1,4 @@
-// The six chapters, in order. Home list, hover previews and prev/next navigation all read from here.
+// The chapters, in order: the thesis, then work, then studies. Home list, hover previews and prev/next navigation all read from here.
 export type Chapter = {
   slug: string;       // URL: /<slug>/
   key: string;        // Kandinsky marker key (see public/k.js)
@@ -10,24 +10,24 @@ export type Chapter = {
 };
 
 export const chapters: Chapter[] = [
-  { slug: 'spareinference', key: 'spare', title: 'trust', project: 'spareinference.ai', note: 'now',
-    line: 'a market for spare capacity, safe to take back',
-    preview: { img: '/fig/F07-Eng-E.webp', caption: 'one reclaim, four request states, four rules. sellers can take capacity back; buyers keep what they were promised.' } },
-  { slug: 'fightlens', key: 'fight', title: 'perception', project: 'fightlens',
-    line: 'an agent that sees who struck whom',
-    preview: { caption: '1st place, nvidia prize · vast data hackathon. names each exchange: who attacked, where it landed, how it ended.' } },
-  { slug: 'x402-flash', key: 'x402', title: 'agency', project: 'x402-flash',
-    line: 'agents that pay their own way',
-    preview: { caption: 'finalist & coinbase cdp award · ethglobal new york. the agent pays from a buffer and never waits for settlement.' } },
-  { slug: 'bitrouter', key: 'bitrouter', title: 'judgment', project: 'bitrouter',
+  { slug: 'aei', key: 'aei', group: 'thesis', title: 'thesis', project: 'agent–environment interaction',
+    line: 'hci, inverted: the agent acts, the person writes the rules',
+    preview: { caption: 'the line through every project below: designing the world an agent acts in, so a person can read its rules.' } },
+  { slug: 'bitrouter', key: 'bitrouter', group: 'work', title: 'judgment', project: 'bitrouter',
     line: "choosing a model on the person's terms",
     preview: { img: '/fig/F05-Design-R.webp', caption: '$33,000 in grants · cornell & flashbots accelerator. rules live in files the person owns; the router adapts inside them.' } },
-  { slug: 'aimo', key: 'aimo', title: 'companionship', project: 'aimo',
+  { slug: 'spareinference', key: 'spare', group: 'work', title: 'trust', project: 'spareinference.ai', note: 'now',
+    line: 'a market for spare capacity, safe to take back',
+    preview: { img: '/fig/F07-Eng-E.webp', caption: 'one reclaim, four request states, four rules. sellers can take capacity back; buyers keep what they were promised.' } },
+  { slug: 'aimo', key: 'aimo', group: 'work', title: 'companionship', project: 'aimo',
     line: 'an ai companion that lives with you',
     preview: { img: '/fig/aimo-face.webp', caption: 'a companion designed to live with a person. the hardware stayed a render; amico, its open-source runtime, shipped.' } },
-  { slug: 'aei', key: 'aei', title: 'thoughts', project: 'agent–environment interaction',
-    line: 'who does the agent work for?',
-    preview: { img: '/fig/F02-Loop.webp', caption: 'the loop drawn as one strip: follow it once and you cross to the other face.' } },
+  { slug: 'x402-flash', key: 'x402', group: 'study', title: 'agency', project: 'x402-flash',
+    line: 'agents that pay their own way',
+    preview: { caption: 'finalist & winner, coinbase developer platform track · ethglobal new york. the agent pays from a buffer and never waits for settlement.' } },
+  { slug: 'fightlens', key: 'fight', group: 'study', title: 'perception', project: 'fightlens',
+    line: 'an agent that sees who struck whom',
+    preview: { img: '/fig/fightlens-hud.webp', caption: '1st place · real-time video agents hack, nyc. every estimate points back to an exchange you can replay.' } },
 ];
 
 export const neighbours = (slug: string) => {

@@ -40,6 +40,9 @@ main{position:relative;width:min(600px,100% - 40px);margin:0 0 0 max(110px,17vw)
 .dim .it:not(.on),.dim .it:not(.on) .g,.dim .it:not(.on) .t b,.dim .it:not(.on) .aw{color:var(--g2)}.dim .it:not(.on) .aw:before{background:var(--g2)}.dim .it.main:not(.on) .t b:after{color:var(--g2)}
 
 .it{transition:opacity .25s}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:44px 0 4px}
+.loopfig{display:block;width:100%;max-width:560px;height:auto;margin-top:14px;border:1px solid var(--g3)}
+.dim .it:not(.on) .loopfig{opacity:.45}
 
 .foot{margin-top:clamp(72px,12vh,110px);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--g1)}
 .foot a{color:var(--blue)}.foot a:hover{text-decoration:underline}
