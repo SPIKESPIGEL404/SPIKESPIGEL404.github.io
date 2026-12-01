@@ -1,6 +1,6 @@
 {
  "aei": {
-  "title": "thoughts · agent–environment interaction",
+  "title": "thesis · agent–environment interaction",
   "desc": "HCI inverted: the agent acts, the person writes the rules. The main line of Kelsen Liu's work.",
   "k": "aei",
   "proto": false
@@ -25,14 +25,14 @@
  },
  "x402-flash": {
   "title": "agency · x402-flash",
-  "desc": "x402-flash: agents pay from a buffer, without waiting for settlement.",
+  "desc": "x402-flash: agents pay from an escrow buffer, so responses never wait for settlement.",
   "k": "x402",
-  "proto": true
+  "proto": false
  },
  "fightlens": {
   "title": "perception · fightlens",
-  "desc": "FightLens: a real-time video agent that sees who struck whom.",
+  "desc": "FightLens: a real-time video agent that sees who struck whom, and ties every estimate to the exchange behind it.",
   "k": "fight",
-  "proto": true
+  "proto": false
  }
 }

@@ -11,9 +11,9 @@ observe, act, get a new state and a score, adapt. a person used to run this loop
 ## the open question
 who does the agent work for? when buyer, platform and seller pull apart, whose interest do the defaults encode, and can a person tell from the agent's record when it acted against them?
 
-## layers of the environment
-- aimo (access) /aimo/
-- x402-flash (payment) /x402-flash/
-- fightlens (perception) /fightlens/
-- bitrouter (routing) /bitrouter/
-- spareinference (supply) /spareinference/
+## the projects
+- judgment: bitrouter /bitrouter/
+- trust: spareinference /spareinference/
+- companionship: aimo /aimo/
+- agency: x402-flash /x402-flash/
+- perception: fightlens /fightlens/

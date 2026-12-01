@@ -1,9 +1,14 @@
 # x402-flash
-agents pay from a buffer, without waiting to settle. payment layer.
-finalist & coinbase cdp award · ethglobal new york
+agents pay from a buffer, without waiting to settle. agency · aug 2025 · ethglobal new york
+finalist & winner, coinbase developer platform track · https://ethglobal.com/showcase/x402-flash-yj9wd
 https://github.com/SPIKESPIGEL404/x402-flash
 
+## problem
+under x402's exact scheme every call waits for on-chain settlement (coinbase's facilitator: ~200 ms, before network round trips).
+
 ## how it works
-- escrow buffer: a settlement contract on base sepolia holds the agent's deposit
+- escrow buffer: the client locks a balance sized to its throughput
+- payment proxy: if a direct transfer fails, the contract pays the server from escrow
 - flash middleware: wraps x402-express; endpoints accept flash beside standard schemes
-- settle after: payments clear from the buffer after the response
+
+response time stops including settlement time; throughput is bounded by the deposit.

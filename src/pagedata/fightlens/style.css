@@ -7,4 +7,6 @@
 .heat svg{width:120px;height:auto;display:block;margin:0 auto 10px}
 .heat .c{text-align:center}.heat .c b{font-weight:700}
 .heat dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:center;color:var(--g1)}
-@media(max-width:900px){.ring .ev{display:none}}
+@media(max-width:900px){.ring .ev{display:none}}.vid{background:#111;border-color:#111}.vid video{display:block;width:100%;height:auto}
+figcaption a{color:var(--blue)}
+.res a{color:var(--blue)}

@@ -4,5 +4,4 @@
 
 - [Whole site as markdown](/index.md): home, practice, about, and the BitRouter case study
 - [Case study: Agent–Environment Interaction](/aei/)
-- [Portfolio sheets, 16:9](/sheets/) · [as markdown](/sheets/sheets.md)
 - [BitRouter source](https://github.com/bitrouter/bitrouter)

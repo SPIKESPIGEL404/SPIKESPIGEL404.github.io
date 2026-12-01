@@ -1,21 +1,19 @@
-<div class="ph" data-a="x402"><h1>agency</h1><p class="line">x402-flash · agents that pay their own way, without waiting to settle.</p><p class="tags"><span class="tbd">2025</span> · ethglobal new york · solidity · typescript · base sepolia · <a href="https://github.com/SPIKESPIGEL404/x402-flash">github</a></p><p class="aw">finalist &amp; coinbase cdp award · ethglobal new york</p></div>
+<div class="ph" data-a="x402"><h1>agency</h1><p class="line">x402-flash · agents that pay their own way, without waiting to settle.</p><p class="tags">aug 2025 · ethglobal new york · solidity · typescript · base sepolia · <a href="https://github.com/SPIKESPIGEL404/x402-flash">github</a></p><p class="aw"><a href="https://ethglobal.com/showcase/x402-flash-yj9wd">finalist &amp; winner, coinbase developer platform track</a> · ethglobal new york</p></div>
 
 <figure data-a="x402"><div class="race" id="race">
- <div class="ctl"><div class="t">one paid api call, two schemes.</div><label>settlement <input type="range" id="lat" min="0.5" max="3" step="0.1" value="2"> <span id="latv">2.0s</span></label><button class="go" id="go">▶ send</button></div>
+ <div class="ctl"><div class="t">one paid api call, two schemes.</div><label>settlement <input type="range" id="lat" min="0.1" max="1.2" step="0.1" value="0.2"> <span id="latv">0.2s</span></label><button class="go" id="go">▶ send</button></div>
  <div class="lane"><div><b>x402</b><small>exact scheme</small></div><div class="track" id="tA"></div><div class="out" id="oA">—</div></div>
  <div class="lane"><div><b>flash</b><small>buffer scheme</small></div><div class="track" id="tB"></div><div class="out" id="oB">—</div></div>
- <div class="axis"><span></span><div><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span></div><span></span></div></div>
-<figcaption><b>try it</b>drag the settlement time. the flash response never waits for it. <span class="tbd">timings are illustrative</span></figcaption></figure>
-<p>x402 lets an api ask for payment with http 402, and lets an agent pay and retry. but every call waits for its payment to settle on-chain before the answer comes back.</p>
-<p class="g">x402-flash adds a "flash" scheme. the agent deposits into an escrow buffer once; the server answers right away and settles each call from the buffer afterwards.</p>
+ <div class="axis"><span></span><div><span>0s</span><span>0.5s</span><span>1s</span><span>1.5s</span><span>2s</span></div><span></span></div></div>
+<figcaption><b>try it</b>drag the settlement time. coinbase's facilitator settles in about 200 ms before network round trips; the flash response never waits for it. other timings are illustrative.</figcaption></figure>
+<p>x402 lets an api ask for payment with http 402, and lets an agent pay and retry. but under the only scheme in use, every call waits for its payment to settle on-chain before the answer comes back. for trading or streaming data, that wait is the bottleneck.</p>
+<p class="g">x402-flash adds a "flash" scheme. the agent locks a deposit in an escrow contract once; the server answers right away and is paid afterwards, from the agent's wallet or, if that falls short, from the deposit.</p>
 <h2 data-a="x402">how it works</h2>
-<ul class="items"><li><div><b>escrow buffer</b><span>a settlement contract on base sepolia holds the agent's deposit</span></div></li><li><div><b>flash middleware</b><span>wraps x402-express, so an endpoint accepts flash beside the standard schemes</span></div></li><li><div><b>settle after</b><span>payments clear from the buffer once the response has gone out</span></div></li></ul>
+<ul class="items"><li><div><b>escrow buffer</b><span>the client locks a balance sized to the throughput it wants</span></div></li><li><div><b>payment proxy</b><span>payments route through the contract; if a direct transfer fails, the contract pays the server from escrow</span></div></li><li><div><b>flash middleware</b><span>wraps x402-express, so an endpoint accepts flash beside the standard schemes</span></div></li></ul>
 
-<p class="res">response time stops including settlement time. <span class="tbd">~2s → ~0.3s per call in our demo</span></p>
-<figure data-a="x402"><div class="f stage"><svg class="k" viewBox="0 0 48 48" data-k="x402"></svg></div>
-<figcaption><b>fig</b><span class="tbd">replace with the ethglobal demo video</span></figcaption></figure>
+<p class="res">response time stops including settlement time. throughput is bounded by the deposit, not by the chain.</p>
 <h2 data-a="x402">design decisions</h2>
 <ul class="items"><li><div><b>latency is a rule of the environment</b><span>an agent that waits on every call cannot act in real time</span></div></li><li><div><b>trust moves to the deposit</b><span>risk is bounded by the buffer, not checked call by call</span></div></li><li><div><b>beside, not instead</b><span>flash sits next to standard x402, so servers can accept both</span></div></li></ul>
 
-<a class="cta" href="https://github.com/SPIKESPIGEL404/x402-flash">x402-flash on github</a>
+<a class="cta" href="https://github.com/SPIKESPIGEL404/x402-flash">x402-flash on github</a> <a class="cta" style="margin-left:24px" href="https://ethglobal.com/showcase/x402-flash-yj9wd">ethglobal showcase</a>
 <p class="close">agency: an agent that can pay can act on its own. which raises the question of who it acts for.</p>
