@@ -20,7 +20,7 @@ In human–computer interaction a person ran the loop (observe, act, get a new s
 - **perception** — fightlens · an agent that sees who struck whom. 1st place, nvidia prize, vast data hackathon. /fightlens/
 - **agency** — x402-flash · agents that pay their own way. finalist & coinbase cdp award, ethglobal new york. /x402-flash/
 - **judgment** — bitrouter · choosing a model on the person's terms. $33,000 in grants, cornell & flashbots accelerator. /bitrouter/
-- **companionship** — aimo · an ai companion that lives with you. $200k angel round at a $5m valuation, led by iosg ventures. /aimo/
+- **companionship** — aimo · an ai companion that lives with you. concept wearable; amico, its open-source runtime, shipped with a paper. /aimo/
 - **thoughts** — agent–environment interaction · who does the agent work for? /aei/
 
 ## about

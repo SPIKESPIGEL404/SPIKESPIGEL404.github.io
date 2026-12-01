@@ -20,7 +20,7 @@ Each project builds one layer of the environment an AI agent acts in.
 - **perception** — fightlens · an agent that sees who struck whom. 1st place, nvidia prize, vast data hackathon. /fightlens/
 - **agency** — x402-flash · agents that pay their own way. finalist & coinbase cdp award, ethglobal new york. /x402-flash/
 - **judgment** — bitrouter · choosing a model on the person's terms. $33,000 in grants, cornell & flashbots accelerator. /bitrouter/
-- **companionship** — aimo · an ai companion that lives with you. $200k angel round at a $5m valuation, led by iosg ventures. /aimo/
+- **companionship** — aimo · an ai companion that lives with you. concept wearable; amico, its open-source runtime, shipped with a paper. /aimo/
 - **thoughts** — agent–environment interaction · who does the agent work for? /aei/
 
 ## About
@@ -135,5 +135,3 @@ Terminal-Bench 2.1, strict 80-task common-valid set, frozen API prices. Research
 When buyer, platform and seller pull apart, whose interest do the defaults encode — and can a person tell from the agent's record when it acted against them?
 
 After that: sovereign agents — intelligence that answers to the person it serves.
-
-Why the Stanford d.school: Designing for Physical AI · Spark · The Loft · Leadership Lab · Leticia Britos Cavagnaro and Riff.
