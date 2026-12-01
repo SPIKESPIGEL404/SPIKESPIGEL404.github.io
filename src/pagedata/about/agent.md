@@ -16,11 +16,11 @@ one question connects all of it: who does the agent work for?
 - 2026 new york university · b.s. media, culture & communication (minors: business of entertainment, media & technology; joint computer science & mathematics; university honors scholar)
 
 ## awards
-- 2026 real-time video agents hack, nyc · 1st place, won an nvidia dgx spark (fightlens)
-- 2025 ethglobal new york · finalist, coinbase developer platform winner (x402-flash)
-- 2025 ethglobal new york · 1st prize, sui & walrus
-- 2025 ethglobal buenos aires · 1st prize, 0g; 1st prize, ronin
-- cornell & flashbots accelerator · $33,000 in grants
+- 2026 (oct) real-time video agents hack, nyc · 1st place, won an nvidia dgx spark (fightlens)
+- 2026 (sep) cornell & flashbots accelerator · $33,000 in grants
+- 2026 (aug) ethglobal new york · 1st prize, sui & walrus
+- 2025 (nov) ethglobal buenos aires · 1st prize, 0g; 1st prize, ronin
+- 2025 (aug) ethglobal new york · finalist, coinbase developer platform winner (x402-flash)
 
 ## papers
 - BitRouter: Learning Interpretable Model Routing Policies for Agentic Workflows from Deployment Feedback (in review) — https://openreview.net/forum?id=PjrOaTdR1b
