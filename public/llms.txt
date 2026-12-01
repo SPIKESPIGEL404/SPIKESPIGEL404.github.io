@@ -4,4 +4,17 @@
 
 - [Whole site as markdown](/index.md): home, practice, about, and the BitRouter case study
 - [Case study: Agent–Environment Interaction](/aei/)
+
+## Pages as markdown
+
+- [thesis · agent–environment interaction](/aei/index.md)
+- [judgment · bitrouter](/bitrouter/index.md)
+- [trust · spareinference.ai](/spareinference/index.md)
+- [companionship · aimo](/aimo/index.md)
+- [agency · x402-flash](/x402-flash/index.md)
+- [perception · fightlens](/fightlens/index.md)
+- [about](/about/index.md)
+
+## Source
+
 - [BitRouter source](https://github.com/bitrouter/bitrouter)
