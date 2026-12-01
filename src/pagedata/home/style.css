@@ -47,6 +47,11 @@ main{position:relative;width:min(600px,100% - 40px);margin:0 0 0 max(110px,17vw)
 .about.on{display:block}
 .about b{color:var(--ink);font-weight:500}
 
+/* relief: point, line and plane behind the page (r.js); only where it clears the text column */
+#rf{position:absolute;top:0;right:0;width:560px;height:1040px;pointer-events:none;z-index:0}
+body.agent #rf{display:none}
+@media (max-width:1179px){#rf{display:none}}
+
 /* kandinsky marker */
 #mk{position:absolute;left:-88px;top:0;width:64px;height:64px;pointer-events:none;will-change:transform}
 #mk svg{width:100%;height:100%;overflow:visible}

@@ -14,6 +14,7 @@ const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.pro
     <span></span>
     <button class="agentbtn" id="agentBtn" aria-pressed="false" title="Read this site as an AI agent would: raw markdown (A)"><span class="sq"></span><span id="agentLbl">agent</span><kbd>a</kbd></button>
   </header>
+  <canvas id="rf" aria-hidden="true"></canvas>
   <main id="main">
     <Fragment set:html={before} />
     <ul class="list" id="list">
@@ -27,5 +28,6 @@ const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.pro
   <Fragment slot="scripts">
     <script is:inline define:vars={{ PV }}>window.PV = PV;</script>
     <script is:inline set:html={js}></script>
+    <script is:inline src="/r.js"></script>
   </Fragment>
 </Base>
