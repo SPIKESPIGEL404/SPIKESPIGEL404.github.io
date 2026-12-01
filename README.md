@@ -22,6 +22,8 @@ src/
   pagedata/<page>/      each page's content: body.html, style.css, script.js, agent.md
 public/
   k.js                  Kandinsky marker (one basic form at a time, morphing)
+  r.js                  home background: point, line and plane as a glyph relief, lit from the marker;
+                        a wave crosses it when the marker lands on an item, otherwise still
   p.js / p.css          shared chapter-page behaviour and styles
   fig/ img/ thumb/      figures and portfolio sheets
   sheets/               the 10-sheet 16:9 portfolio viewer
