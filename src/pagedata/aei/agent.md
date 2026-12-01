@@ -11,7 +11,7 @@ so when i design for an agent, i design the world it acts in: the rules it canno
 - design · typology — how much control a person hands over, and where it stops
 
 ## the open question
-who does the agent work for? when buyer, platform and seller want different things, whose interest do the defaults encode? and can a person tell from the agent's record when it acted against them? the question after that is sovereign agents, meaning intelligence that answers to the person it serves.
+who does the agent work for? when buyer, platform and seller want different things, whose interest do the defaults encode? and can a person tell from the agent's record when it acted against them? after that comes sovereign agents: intelligence that answers to the person it serves.
 
 ## the projects
 - judgment: bitrouter /bitrouter/

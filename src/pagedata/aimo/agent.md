@@ -9,7 +9,7 @@ we held the model constant and changed what was around it: what the agent can pe
 
 ## the companion (concept, never built)
 aimo a1: a wearable disc with an e-paper screen, microphone, vibration and nfc.
-- listen: a microphone on the body, so it hears the day as well as the chat box
+- listen: a microphone on the body, so it hears the day, not just what gets typed into a chat box
 - remember: organizes what it heard around the person's needs
 - act: vibration, e-paper line, tap to pay on the person's behalf
 

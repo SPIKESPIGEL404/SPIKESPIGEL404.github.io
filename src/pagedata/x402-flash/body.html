@@ -13,6 +13,6 @@
 
 <p class="res">response time no longer includes settlement time. the limit on throughput is now the size of the deposit instead of the chain.</p>
 <h2 data-a="x402">design decisions</h2>
-<ul class="items"><li><div><b>take settlement out of the response</b><span>an agent that waits on every call cannot act in real time</span></div></li><li><div><b>risk is capped by the deposit</b><span>it is bounded once by the buffer instead of being checked call by call</span></div></li></ul>
+<ul class="items"><li><div><b>take settlement out of the response</b><span>an agent that waits on every call cannot act in real time</span></div></li><li><div><b>risk is capped by the deposit</b><span>the deposit sets the risk once, instead of a check on every call</span></div></li></ul>
 
 <a class="cta" href="https://github.com/SPIKESPIGEL404/x402-flash">x402-flash on github</a> <a class="cta" style="margin-left:24px" href="https://ethglobal.com/showcase/x402-flash-yj9wd">ethglobal showcase</a>

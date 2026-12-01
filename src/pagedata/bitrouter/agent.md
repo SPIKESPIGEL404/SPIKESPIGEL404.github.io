@@ -21,5 +21,5 @@ an agent makes hundreds of model calls per task, and most don't need the stronge
 
 ## design decisions
 - rules in files you own: the policy is a yaml file you can version, diff, and publish on purpose
-- a policy you can read, chosen over an opaque scorer that was stronger
+- a policy you can read, chosen over a stronger but opaque scorer
 - drop-in: change one base url
