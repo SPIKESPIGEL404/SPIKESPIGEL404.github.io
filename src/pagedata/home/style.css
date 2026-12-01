@@ -45,7 +45,7 @@ main{position:relative;width:min(600px,100% - 40px);margin:0 0 0 max(110px,17vw)
 .dim .it:not(.on) .loopfig{opacity:.45}
 
 .foot{margin-top:clamp(72px,12vh,110px);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--g1)}
-.foot a{color:var(--blue)}.foot a:hover{text-decoration:underline}
+.foot a{color:var(--ink);font-weight:500;font-size:15px}
 .about{margin-top:22px;font-size:13.5px;color:var(--g1);max-width:46ch;display:none}
 .about.on{display:block}
 .about b{color:var(--ink);font-weight:500}

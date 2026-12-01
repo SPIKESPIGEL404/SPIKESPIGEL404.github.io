@@ -16,17 +16,25 @@ main{position:relative;margin-left:var(--ml);width:min(600px,100% - var(--ml) - 
 .g{color:var(--g1)}
 h1{font-size:15px;font-weight:500}
 p{margin-top:12px}
-.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:72px 0 14px}
-dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;border-top:1px solid var(--g3);font-size:13.5px}
-dt{color:var(--g2)}
+.bio{margin-top:40px}
+.bio p{margin-top:22px;max-width:46ch}
+.bio a{border-bottom:1px solid var(--g3)}.bio a:hover{border-color:var(--ink)}
 ul{list-style:none}
-.links a{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:6px 0;border-top:1px solid var(--g3);font-size:13.5px;transition:opacity .2s}
-.links a span{color:var(--blue)}
-.links a:hover span{text-decoration:underline}
-.links:hover a:not(:hover),.links:hover a:not(:hover) span{color:var(--g2)}
+.contact{margin-top:28px}
+.contact a:hover{text-decoration:underline}
+.links{margin-top:56px}
+.links .sec,.links a{display:grid;grid-template-columns:132px 1fr;gap:0;padding:10px 0}
+.links .sec{margin-top:36px;font-weight:500}
+.links .sec:first-child{margin-top:0}
+.links .y{color:var(--g2)}
+.links a i{display:block;font-style:normal;color:var(--g2)}
+.links a small{display:block;font-size:12.5px;color:var(--g2);margin-top:2px}
+.links a[href]{transition:opacity .2s}
+.links a[href]:hover>span:last-child{text-decoration:underline;text-decoration-color:var(--g3)}
+.links:hover a[href]:not(:hover){opacity:.55}
 .back{margin-top:90px;font-size:13px}.back a{color:var(--blue)}
 #mk{position:absolute;left:-88px;top:0;width:64px;height:64px;pointer-events:none}
 #mk svg{width:100%;height:100%;overflow:visible}
 #md{display:none;font:13px/1.7 var(--mono);white-space:pre-wrap;width:min(760px,100% - 40px);margin:0 auto;padding:90px 0}
 body.agent main{display:none}body.agent #md{display:block}body.agent,html:has(body.agent){background:#fff}
-@media (max-width:900px){:root{--ml:64px}#mk{left:-54px;width:40px;height:40px}dl div,.links a{grid-template-columns:96px 1fr}}
+@media (max-width:900px){:root{--ml:64px}#mk{left:-54px;width:40px;height:40px}.links .sec,.links a{grid-template-columns:92px 1fr}}
