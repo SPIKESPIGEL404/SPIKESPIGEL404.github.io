@@ -21,7 +21,7 @@ Each project builds one layer of the environment an AI agent acts in.
 
 #### work
 - **judgment** — bitrouter · choosing a model on the person's terms. $33,000 in grants, cornell & flashbots accelerator. /bitrouter/
-- **trust** — spareinference.ai · a market for spare capacity, safe to take back (now). /spareinference/
+- **trust** — spareinference · a market for spare inference that strangers can rely on; the bitrouter team's cloud product (now). /spareinference/
 - **companionship** — aimo · an ai companion that lives with you. concept wearable; amico, its open-source runtime, shipped with a paper. /aimo/
 
 #### studies
@@ -113,7 +113,7 @@ No compliant seller before the deadline → cancel and refund.
 
 **A:** Draw the wall in the person's words; let every step of the agent cite it.
 
-In progress: 6–8 operators predict what the agent does after "the seller just took capacity back".
+Planned (not yet run): 6–8 operators predict what the agent does after "the seller just took capacity back".
 
 ## 03 Result — What held, where it stops
 
@@ -126,7 +126,7 @@ In progress: 6–8 operators predict what the agent does after "the seller just 
 Terminal-Bench 2.1, strict 80-task common-valid set, frozen API prices. Research benchmark, not an official submission. Study: https://github.com/bitrouter/bitrouter/blob/main/benchmarks/002-2026-09-07-tbench-v2.1-router-random-study.md
 
 - Built: reclaim handled per request state, four rules, each covered by tests.
-- In progress: operator prediction test.
+- Planned: operator prediction test (not yet run).
 - Stops: one benchmark setup; a 0.3-point reward gap is not proof of equal quality.
 
 ```diff
