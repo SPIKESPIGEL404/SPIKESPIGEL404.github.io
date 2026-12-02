@@ -13,10 +13,11 @@ const T={
  aei:{mode:'agent–environment interaction',agent:['agent','an ai agent'],act:['action','request · tool call · payment'],env:['environment','bitrouter · models · tools'],ret:['state + score','response · cost · verifier']},
  hci:{mode:'human–computer interaction',agent:['agent','a person'],act:['action','click · type'],env:['environment','a computer'],ret:['state + score','what the screen shows']}};
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
-const txt=(p,x,y,s,a={})=>{const t=el('text',Object.assign({x,y,'font-size':11,fill:INK,stroke:'#fff','stroke-width':4,'stroke-linejoin':'round','paint-order':'stroke'},a),p);t.textContent=s;return t};
+let MINI=false;
+const txt=(p,x,y,s,a={})=>{const t=el('text',Object.assign({x,y,fill:INK,stroke:'#fff','stroke-width':4,'stroke-linejoin':'round','paint-order':'stroke'},a,{'font-size':(a['font-size']||11)*(MINI?1.7:1)}),p);t.textContent=s;return t};
 const pt=th=>[CX+RX*Math.cos(th),CY+RY*Math.sin(th)];
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-function mount(host){
+function mount(host,opt={}){const mini=!!opt.mini;MINI=mini;let alive=true;
  const svg=el('svg',{viewBox:'0 0 680 336',role:'img','aria-label':'The agent loop: an AI agent acts on its environment and gets back a state and a score. The person who used to run this loop now sits inside the environment and writes its rules and its score.'});
  svg.style.cssText='display:block;width:100%;height:auto;font-family:inherit;overflow:visible';
  host.appendChild(svg);
@@ -30,7 +31,7 @@ function mount(host){
  for(let i=0;i<260;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*50;el('circle',{cx:EN[0]+r*Math.cos(a),cy:EN[1]+r*Math.sin(a),r:.9,fill:G},env)}
  // the rules: a red wall that appears around the environment
  const wall=el('rect',{x:EN[0]-70,y:EN[1]-70,width:140,height:140,fill:'none',stroke:R,'stroke-width':1.5,'stroke-dasharray':'6 5'},svg);
- const wallT=txt(svg,EN[0]+70,EN[1]-78,'the rules + the score',{fill:R,'font-size':10.5,'text-anchor':'end'});
+ const wallT=txt(svg,EN[0]+70,EN[1]-(mini?84:78),mini?'the rules':'the rules + the score',{fill:R,'font-size':10.5,'text-anchor':'end'});
  // labels
  const L={};
  const label=(k,x,y,anchor)=>{const g=el('g',{},svg);L[k]=[txt(g,x,y,'',{'font-weight':700,'text-anchor':anchor}),txt(g,x,y+15,'',{'text-anchor':anchor})]};
@@ -45,12 +46,12 @@ function mount(host){
  const tri=el('path',{d:'M0,-7 L7,6 L-7,6Z',fill:Y,stroke:INK,'stroke-width':1},svg);
  const dot=el('circle',{r:5,fill:'#fff',stroke:INK,'stroke-width':1},svg);
  let mode='aei',k=1,from=1,to=1,t0=0,auto=true,last=0;
- function set(m,now){mode=m;from=k;to=m==='aei'?1:0;t0=now;const d=T[m];modeT.textContent=d.mode.toUpperCase();for(const key of ['agent','act','env','ret']){L[key][0].textContent=d[key][0];L[key][1].textContent=d[key][1]}if(btn)btn.textContent=m==='aei'?'show hci':'show agent–environment';}
+ function set(m,now){mode=m;from=k;to=m==='aei'?1:0;t0=now;const d=T[m];modeT.textContent=d.mode.toUpperCase();for(const key of ['agent','act','env','ret']){L[key][0].textContent=d[key][0];L[key][1].textContent=mini?'':d[key][1]}if(mini)modeT.textContent='';if(btn)btn.textContent=m==='aei'?'show hci':'show agent–environment';}
  let btn=null;
  if(host.dataset.loop==='controls'){btn=document.createElement('button');btn.type='button';btn.className='loopbtn';host.appendChild(btn);btn.onclick=()=>{auto=false;set(mode==='aei'?'hci':'aei',performance.now())}}
  set('aei',0);
  function frame(now){
-  if(auto&&!reduce&&now-last>7000){last=now;if(now>1000)set(mode==='aei'?'hci':'aei',now)}
+  if(!alive)return;const gap=mini?3200:7000;if(auto&&!reduce&&now-last>gap){last=now;if(now>(mini?600:1000))set(mode==='aei'?'hci':'aei',now)}
   const p=reduce?1:Math.min(1,(now-t0)/1400);k=from+(to-from)*ease(p);
   // person: from the agent's seat (k=0) along the top of the loop into the environment (k=1)
   const th=Math.PI+k*Math.PI,[px,py]=pt(th),inX=EN[0]-16,inY=EN[1]+18;
@@ -68,7 +69,9 @@ function mount(host){
   const hit=Math.max(0,1-Math.abs(u-.5)*14);wall.setAttribute('stroke-width',1.5+hit*2*k);
   if(!reduce)requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
+ return ()=>{alive=false};
 }
-const go=()=>document.querySelectorAll('[data-loop]').forEach(mount);
+window.LoopFig={mount};
+const go=()=>document.querySelectorAll('[data-loop]').forEach(h=>mount(h));
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
 })();

@@ -35,5 +35,7 @@ const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.pro
     <script is:inline define:vars={{ PV }}>window.PV = PV;</script>
     <script is:inline set:html={js}></script>
     <script is:inline src="/r.js"></script>
+    <script is:inline src="/loop.js"></script>
+    <script is:inline src="/pv.js"></script>
   </Fragment>
 </Base>

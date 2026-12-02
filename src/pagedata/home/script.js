@@ -10,11 +10,14 @@ ty=y=targetY(anchor);
 /* preview */
 const pv=document.getElementById('pv'),pvB=document.getElementById('pvB'),pvT=document.getElementById('pvT'),pvK=document.getElementById('pvK'),pvC=document.getElementById('pvC');
 const PV=window.PV;
-let pvEls=null,pvSt=null,pvKey=null,pvY=0,pvTy=0;
+let pvEls=null,pvSt=null,pvKey=null,pvY=0,pvTy=0,pvStop=null;
 function showPv(k,el){
   const d=PV[k];if(!d){pv.classList.remove('on');return}
   if(pvKey!==k){pvKey=k;pvT.textContent=d.t;pvK.textContent=d.k;pvC.textContent=d.c;
-    if(d.img){pvB.innerHTML=`<img src="${d.img}" alt="">`;pvEls=null}
+    if(pvStop){pvStop();pvStop=null}pvB.classList.remove('live');
+    const live=window.PVLive&&window.PVLive[k];
+    if(live){pvB.innerHTML='';pvB.classList.add('live');pvEls=null;pvStop=live(pvB)}
+    else if(d.img){pvB.innerHTML=`<img src="${d.img}" alt="">`;pvEls=null}
     else{pvB.innerHTML='<svg viewBox="0 0 48 48"></svg>';pvEls=build(pvB.firstChild);pvSt=clone(COMP[k]);}}
   const r=el.getBoundingClientRect(),m=main.getBoundingClientRect();
   const L=Math.min(m.left+Math.max(...[...document.querySelectorAll('.it .g')].map(g=>g.getBoundingClientRect().right-m.left))+56,innerWidth-24-pv.offsetWidth);pv.style.left=L+'px';pvTy=Math.max(70,Math.min(innerHeight-pv.offsetHeight-20,r.top-60));
