@@ -41,7 +41,7 @@ main{position:relative;width:min(600px,100% - 40px);margin:0 0 0 max(110px,17vw)
 
 .it{transition:opacity .25s}
 .grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:44px 0 4px}
-.loopfig{display:block;width:100%;max-width:560px;height:auto;margin-top:14px;border:1px solid var(--g3)}
+.loopfig{display:block;width:100%;max-width:560px;margin-top:22px}
 .dim .it:not(.on) .loopfig{opacity:.45}
 
 .foot{margin-top:clamp(72px,12vh,110px);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--g1)}

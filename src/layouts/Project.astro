@@ -19,6 +19,7 @@ const { prev, next } = neighbours(slug);
   <div id="lb" role="dialog" aria-label="Full sheet"><img alt="" /></div>
   <Fragment slot="scripts">
     <script is:inline src="/p.js"></script>
+    {body.includes('data-loop') && <script is:inline src="/loop.js"></script>}
     {js && <script is:inline set:html={js}></script>}
   </Fragment>
 </Base>

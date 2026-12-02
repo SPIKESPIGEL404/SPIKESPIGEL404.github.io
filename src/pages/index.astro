@@ -23,7 +23,7 @@ const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.pro
           {(i === 0 || chapters[i - 1].group !== c.group) && c.group !== 'thesis' && <li class="grp">{c.group === 'work' ? 'work' : 'studies'}</li>}
           <li class={c.group === 'thesis' ? 'thesis' : undefined}>
             <a class={c.group === 'thesis' ? 'it main' : 'it'} href={`/${c.slug}/`} data-k={c.key}><span class="t"><b>{c.title}</b>{c.note && <small>{c.note}</small>}</span><span class="g">{c.project} · {c.line}</span>
-              {c.group === 'thesis' && <img class="loopfig" src="/fig/F02-Loop.webp" alt="The agent's loop drawn as a Möbius strip: the agent acts; the person, inside the environment, writes the rules and the reward." />}
+              {c.group === 'thesis' && <span class="loopfig" data-loop="auto"></span>}
             </a>
           </li>
         </>
@@ -36,5 +36,6 @@ const PV = Object.fromEntries(chapters.map((c) => [c.key, { t: c.title, k: c.pro
     <script is:inline define:vars={{ PV }}>window.PV = PV;</script>
     <script is:inline set:html={js}></script>
     <script is:inline src="/r.js"></script>
+    <script is:inline src="/loop.js"></script>
   </Fragment>
 </Base>
