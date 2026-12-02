@@ -15,7 +15,7 @@ export const chapters: Chapter[] = [
     preview: { caption: 'every project below is part of this. i design the world an agent acts in, and make its rules readable to a person.' } },
   { slug: 'bitrouter', key: 'bitrouter', group: 'work', title: 'judgment', project: 'bitrouter',
     line: 'picks a model for every call an agent makes',
-    preview: { img: '/fig/F05-Design-R.webp', caption: '$33,000 in grants · cornell & flashbots accelerator. the operator writes the rules in a yaml file, and the router learns within them.' } },
+    preview: { img: '/fig/bitrouter-plan.svg', caption: '$33,000 in grants · cornell & flashbots accelerator. the operator writes the rules in a yaml file, and the router learns within them.' } },
   { slug: 'spareinference', key: 'spare', group: 'work', title: 'trust', project: 'spareinference.ai', note: 'now',
     line: 'a market for idle model capacity that sellers can take back',
     preview: { img: '/fig/spare-budget.webp', caption: "the bitrouter team's cloud product. sellers' own traffic comes first. buyers get a price cap, a budget and a receipt for every request." } },
