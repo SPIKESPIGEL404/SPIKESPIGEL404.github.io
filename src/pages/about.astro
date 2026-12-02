@@ -5,7 +5,7 @@ import body from '../pagedata/about/body.html?raw';
 import js from '../pagedata/about/script.js?raw';
 import markdown from '../pagedata/about/agent.md?raw';
 ---
-<Base title="about · kelsen liu" description="About Kelsen Liu, designer and engineer, co-founder and CEO of BitRouter." markdown={markdown} css={css} sharedCss={false}>
+<Base title="about · kelsen liu" description="About Kelsen Liu, designer and engineer, co-founder and CEO of BitRouter." markdown={markdown} mdHref="/about/index.md" ogImage="/og/about.png" css={css} sharedCss={false}>
   <main id="main"><Fragment set:html={body} /></main>
   <Fragment slot="scripts"><script is:inline set:html={js}></script></Fragment>
 </Base>

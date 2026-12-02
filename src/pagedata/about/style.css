@@ -16,6 +16,8 @@ main{position:relative;margin-left:var(--ml);width:min(600px,100% - var(--ml) - 
 .g{color:var(--g1)}
 h1{font-size:15px;font-weight:500}
 p{margin-top:12px}
+.photo{margin-top:40px;width:min(560px,100%)}
+.photo img{display:block;width:100%;height:auto;border-radius:4px}
 .bio{margin-top:40px}
 .bio p{margin-top:22px;max-width:46ch}
 .bio a{border-bottom:1px solid var(--g3)}.bio a:hover{border-color:var(--ink)}

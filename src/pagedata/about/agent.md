@@ -30,9 +30,16 @@ one question connects all of it: who does the agent work for?
 - 2026– mlcommons · representative of bitrouter
 - 2025– network school · member
 
+## skills
+- design: product design, system design, frontend, api & cli
+- code: javascript, python, rust (next.js, fastapi, postgresql)
+- agents: evals, workflow automation, agent skills, mcp integrations
+
+## languages
+- chinese, english (native)
+
 ## elsewhere
 - cal.com: https://cal.com/kelsenliu
 - linkedin: https://www.linkedin.com/in/kelsen-liu-668b72258
 - github: https://github.com/SPIKESPIGEL404
 - x: https://x.com/kelrouter
-- cv: /cv/kelsen-liu-cv.pdf

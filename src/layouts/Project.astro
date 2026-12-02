@@ -6,7 +6,7 @@ interface Props { slug: string; title: string; description: string; bodyKey: str
 const { slug, title, description, bodyKey, body, css, js, markdown, proto } = Astro.props;
 const { prev, next } = neighbours(slug);
 ---
-<Base title={`${title} · kelsen liu`} description={description} markdown={markdown} bodyKey={bodyKey} css={css}>
+<Base title={`${title} · kelsen liu`} description={description} markdown={markdown} mdHref={`/${slug}/index.md`} ogImage={`/og/${slug}.png`} bodyKey={bodyKey} css={css}>
   <main>
     <div id="mk" aria-hidden="true"><svg viewBox="0 0 48 48"></svg></div>
     <Fragment set:html={body} />
