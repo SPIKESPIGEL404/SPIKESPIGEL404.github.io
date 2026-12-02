@@ -13,7 +13,7 @@
  },
  "bitrouter": {
   "title": "judgment · bitrouter",
-  "desc": "BitRouter: an open-source Rust router that learns the agent's loop.",
+  "desc": "BitRouter: an open-source Rust router that learns which model each agent call needs.",
   "k": "bitrouter",
   "proto": false
  },
@@ -25,7 +25,7 @@
  },
  "x402-flash": {
   "title": "agency · x402-flash",
-  "desc": "x402-flash: agents pay from an escrow buffer, so responses never wait for settlement.",
+  "desc": "x402-flash: agents pay from an escrow buffer, so responses don't wait for settlement.",
   "k": "x402",
   "proto": false
  },

@@ -12,4 +12,8 @@ under x402's exact scheme every call waits for on-chain settlement (coinbase's f
 - payment proxy: if a direct transfer fails, the contract pays the server from escrow
 - flash middleware: wraps x402-express; endpoints accept flash beside standard schemes
 
-response time stops including settlement time; throughput is bounded by the deposit.
+response time no longer includes settlement time. the limit on throughput is now the size of the deposit instead of the chain.
+
+## design decisions
+- take settlement out of the response: an agent that waits on every call cannot act in real time
+- risk is capped by the deposit: bounded once by the buffer instead of being checked call by call

@@ -1,15 +1,17 @@
 # agent–environment interaction
 hci, inverted: the agent acts, the person writes the rules.
 
-observe, act, get a new state and a score, adapt. a person used to run this loop on a computer. now an ai agent runs it, and the person becomes part of its environment: the one who writes the limits and the score.
+observe, act, get a new state and a score, adapt. a person used to run this loop on a computer. now an ai agent runs it, and the person has moved into its environment. they write the limits and the score.
+
+so when i design for an agent, i design the world it acts in: the rules it cannot break, the score it chases, the record a person reads afterwards. each project on this site builds one layer of that world.
 
 ## three lenses
 - product · zoning plan — who carries each uncertainty
-- engineering · section — what a promise really does inside the system
-- design · typology — how much control to hand over, and where it ends
+- engineering · section — what the system actually does to keep a promise
+- design · typology — how much control a person hands over, and where it stops
 
 ## the open question
-who does the agent work for? when buyer, platform and seller pull apart, whose interest do the defaults encode, and can a person tell from the agent's record when it acted against them?
+who does the agent work for? when buyer, platform and seller want different things, whose interest do the defaults encode? and can a person tell from the agent's record when it acted against them? after that comes sovereign agents: intelligence that answers to the person it serves.
 
 ## the projects
 - judgment: bitrouter /bitrouter/
